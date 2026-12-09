@@ -266,6 +266,16 @@ body.home .site-header.solid { background: rgba(7, 11, 20, 0.82); backdrop-filte
 .glow-pill:hover { background: linear-gradient(180deg, #e6edff, #a3bfff); color: #060a14; transform: translateY(-1px); }
 .hero .note { margin-top: 22px; }
 
+/* Powered by: the services the app is built on */
+.powered { margin-top: 44px; display: grid; justify-items: center; gap: 14px; }
+.powered-label { margin: 0; color: var(--mist); font-size: 0.86rem; }
+.powered-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; }
+.powered-list a { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--glass); color: var(--foam); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: border-color 0.2s, background 0.2s; }
+.powered-list a.no-logo { padding-left: 16px; min-height: 42px; }
+.powered-list a:hover { border-color: rgba(143, 178, 255, 0.5); background: rgba(143, 178, 255, 0.1); }
+.powered-list a:focus-visible { outline: 2px solid var(--ripple); outline-offset: 3px; }
+.powered-list img { height: 22px; width: auto; max-width: 28px; object-fit: contain; display: block; }
+
 /* One page-load sequence: the screens rise one after another, then the words */
 @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
 .hero-mark { animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -273,6 +283,7 @@ body.home .site-header.solid { background: rgba(7, 11, 20, 0.82); backdrop-filte
 .hero-lede { animation: rise 0.9s 0.48s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .glow-pill { animation: rise 0.9s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .hero .note { animation: rise 0.9s 0.72s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.powered { animation: rise 0.9s 0.84s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
 /* Tap demo section */
 .demo { padding-block: 96px 88px; overflow-x: clip; }
