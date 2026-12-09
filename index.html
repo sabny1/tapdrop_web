@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapdrop: pay with any token, in one tap</title>
+<meta name="description" content="Tapdrop turns two Android phones, or Seekers, into a payment terminal on Solana. The buyer pays with SOL, JUP, BONK or USDC. The merchant gets USDC in seconds.">
+<meta name="theme-color" content="#070b14">
+<meta property="og:title" content="Tapdrop: pay with any token, in one tap">
+<meta property="og:description" content="NFC tap-to-pay on Solana for Android and Seeker. The merchant always receives USDC.">
+<meta property="og:image" content="assets/img/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Tapdrop home"><img src="assets/img/mark.png" alt="">Tapdrop</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="#how">How it works</a>
+      <a href="docs/">Docs</a>
+      <a class="hide-sm" href="download/">Download</a>
+    </nav>
+    <a class="pill-out" href="download/">Get the APK <svg class="arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <ul class="hero-tags" aria-label="Runs on">
+      <li>Android</li>
+      <li>Seeker</li>
+      <li>Solana</li>
+    </ul>
+    <div class="hero-in">
+      <div class="hero-mark" aria-hidden="true"><img src="assets/img/mark.png" alt="" width="1024" height="1024"></div>
+      <h1><span class="acc">Pay</span> with any token, in one tap<span class="end">.</span></h1>
+      <p class="hero-lede">Tapdrop turns two Android phones, or Seekers, into a payment terminal on Solana. The buyer pays with SOL, JUP, BONK or USDC, and the merchant gets USDC in seconds.</p>
+      <a class="btn glow-pill" href="download/">Download for Android and Seeker <svg class="arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="note">The release runs on Solana mainnet and moves real funds. Start with a few cents.</p>
+    </div>
+  </section>
+
+  <section class="section demo" id="tap">
+    <div class="wrap">
+      <div class="section-head center">
+        <h2>Feel the tap</h2>
+        <p class="lede">This is the moment on the merchant's phone. Press the button to replay it.</p>
+      </div>
+      <div class="stage" id="stage">
+        <div class="drop-wrap" id="dropWrap" aria-hidden="true">
+          <div class="glow"></div>
+          <div class="rings"><i></i><i></i><i></i><i></i></div>
+          <b class="pulse"></b>
+          <img class="drop" src="assets/img/mark.png" alt="" width="360" height="360">
+        </div>
+        <button class="btn tap" id="tap-btn" type="button">Tap to pay</button>
+        <div class="receipt" aria-live="polite">
+          <div class="head"><span class="dot"></span>Payment received</div>
+          <div class="amount">+0.99 USDC</div>
+          <dl>
+            <dt>Charged</dt><dd>1 USDC</dd>
+            <dt>Tapdrop fee (1%)</dt><dd>0.01 USDC</dd>
+          </dl>
+          <p class="eg">Example: a 1 USDC charge, as the merchant sees it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>One tap between two phones</h2>
+        <p class="lede">The merchant starts a charge, the buyer taps and approves once in their own wallet. These are the real screens.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <figure><img src="assets/img/3-receive.png" width="540" height="1048" alt="Tapdrop Receive tab with the merchant's amount keypad" loading="lazy"></figure>
+          <div><h3>Charge</h3><p>On Receive, the merchant types an amount and taps Charge. The phone now answers NFC like a payment tag.</p></div>
+        </li>
+        <li>
+          <figure><img src="assets/img/1-pay.png" width="540" height="1048" alt="Tapdrop Pay tab showing the USDC balance and the Tap to pay button" loading="lazy"></figure>
+          <div><h3>Tap</h3><p>The buyer taps Tap to pay and holds the phones back to back. The charge crosses over by NFC.</p></div>
+        </li>
+        <li>
+          <figure><img src="assets/img/2-confirm-payment.png" width="540" height="1048" alt="Tapdrop Confirm payment screen with the price in USDC and local money" loading="lazy"></figure>
+          <div><h3>Approve</h3><p>The price shows in USDC and in local money. The buyer picks a token and approves one transaction in their wallet.</p></div>
+        </li>
+        <li>
+          <figure><img src="assets/img/4-receipt.png" width="540" height="1048" alt="A confirmed payment receipt in Tapdrop History with a Solana Explorer link" loading="lazy"></figure>
+          <div><h3>Settled</h3><p>Once the transfer confirms on-chain, the merchant's screen flips to Payment received. The receipt stays in History.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap split">
+      <div class="section-head">
+        <h2>Built for the phone in your hand</h2>
+        <p class="lede">The tap is NFC, the keys stay in your wallet, and the result arrives as a notification.</p>
+      </div>
+      <ul class="rows">
+        <li><h3>Any token in, USDC out</h3><p>On mainnet, once CoinGecko confirms a token is listed with at least $100,000 of 24-hour volume, Jupiter swaps it into exactly the USDC the merchant asked for, inside the same transaction.</p></li>
+        <li><h3>Prices people can read</h3><p>Every amount shows what it is worth in local money. The Assets page adds live prices and charts for everything in the wallet.</p></li>
+        <li><h3>Keys stay in the wallet</h3><p>Signing happens in your wallet through Mobile Wallet Adapter, which is Seed Vault on a Seeker. Tapdrop never sees a private key.</p></li>
+        <li><h3>No terminal, no QR stand</h3><p>The merchant's phone answers NFC like a tag using Android Host Card Emulation. An NFC sticker works too.</p></li>
+        <li><h3>Paid means paid</h3><p>Payment received appears only after the merchant's phone finds the charge on-chain and checks the USDC that actually arrived.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="fee">
+    <div class="wrap fee">
+      <div class="section-head" style="margin:0">
+        <h2>The buyer pays the price. The merchant pays 1%.</h2>
+        <p class="lede">Like the fee a shop pays on card payments, without a terminal to rent. Both transfers happen in one Solana transaction, so they land together or not at all.</p>
+        <p class="muted">A Tapdrop charge is still a standard Solana Pay link, so another wallet can pay it in full with no fee. The fee wallet is
+          <a href="https://explorer.solana.com/address/ExDgxvaAMG4rtt86pjRcufiTW31SVpwSyaQ2QGcui83T">public on Solana Explorer</a>.</p>
+      </div>
+      <div class="bar" role="img" aria-label="A 2.50 USDC charge pays the merchant 2.475 USDC and Tapdrop 0.025 USDC">
+        <p class="muted">A 2.50 USDC charge</p>
+        <div class="bar-track"><div class="m">2.475 USDC</div><div class="f"></div></div>
+        <div class="bar-legend"><span>Merchant receives <b>99%</b></span><span>Tapdrop <b>1%</b> (0.025 USDC)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stack">
+    <div class="wrap two">
+      <div>
+        <h2>Powered by CoinGecko</h2>
+        <p>CoinGecko turns amounts into local money on every screen, checks that a token is listed and liquid before a swap, and drives the live prices and charts on the Assets page.</p>
+        <p>The API keys live in a small proxy, never inside the app.</p>
+        <p><a href="docs/#coingecko">How Tapdrop uses the CoinGecko API</a> &nbsp;/&nbsp; <a href="https://www.coingecko.com/en/api/">Powered by CoinGecko API</a></p>
+      </div>
+      <div>
+        <h2>Made for Seeker</h2>
+        <p>On a Seeker, Continue with Seeker opens Seed Vault Wallet directly through Seeker Connect. On any other Android phone with NFC, a Mobile Wallet Adapter wallet such as Phantom or Solflare works.</p>
+        <p>Seeker's SKR token is recognized and priced first on the Assets page.</p>
+        <p><a href="docs/#solana-mobile">How Tapdrop uses Solana Mobile</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div>
+        <h2>Try it in five minutes</h2>
+        <p class="lede" style="margin-top:16px">Install the APK, put a little USDC and 0.01 SOL in a wallet, connect, and tap. A ready-made one-cent test charge is in the docs if you only have one phone.</p>
+        <div class="cta" style="margin-top:28px">
+          <a class="btn primary big" href="download/">Get the APK</a>
+          <a class="btn big" href="docs/#install">Install guide</a>
+        </div>
+      </div>
+      <dl class="meta">
+        <dt>Version</dt><dd>1.0.0</dd>
+        <dt>Size</dt><dd>52.4 MB</dd>
+        <dt>Needs</dt><dd>Android 7.0+ or Seeker, arm64, NFC for the tap</dd>
+        <dt>Network</dt><dd>Solana mainnet</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="docs/">Docs</a>
+      <a href="download/">Download</a>
+      <a href="https://github.com/sabny1/tapdrop">Source on GitHub</a>
+      <a href="https://x.com/tapdrop_sol" rel="noopener">Tapdrop on X</a>
+      <a href="https://github.com/sabny1/tapdrop/releases">Releases</a>
+      <a href="https://www.coingecko.com/en/api/">Powered by CoinGecko API</a>
+    </nav>
+    <p>Built for the Superteam Earn Seeker mobile apps hackathon. MIT license.</p>
+    <p>Tapdrop can be used anywhere in the world where paying with crypto is allowed. In Indonesia, crypto assets can't be used as a means of payment.</p>
+  </div>
+</footer>
+<script src="assets/chrome.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

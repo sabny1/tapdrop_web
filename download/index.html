@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Tapdrop for Android and Seeker</title>
+<meta name="description" content="Download the Tapdrop APK for Android phones and the Solana Seeker. Install in a minute, connect a wallet, and tap to pay.">
+<meta name="theme-color" content="#070b14">
+<meta property="og:title" content="Download Tapdrop for Android and Seeker">
+<meta property="og:image" content="../assets/img/og.png">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Tapdrop home"><img src="../assets/img/mark.png" alt="">Tapdrop</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="../#how">How it works</a>
+      <a href="../docs/">Docs</a>
+      <a class="hide-sm" href="./" aria-current="page">Download</a>
+    </nav>
+    <a class="pill-out" href="./" aria-current="page">Get the APK <svg class="arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Download Tapdrop</h1>
+      <p class="lede">One APK for Android phones and the Solana Seeker. A Seeker is an Android phone, so the file is the same. Only the wallet step differs.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="dl-card">
+      <div>
+        <h2>Tapdrop 1.0.0 for Android and Seeker</h2>
+        <dl class="meta">
+          <dt>File</dt><dd>tapdrop.apk</dd>
+          <dt>Size</dt><dd>52.4 MB</dd>
+          <dt>Needs</dt><dd>Android 7.0 or newer, 64-bit ARM (arm64-v8a). NFC for the tap.</dd>
+          <dt>Network</dt><dd>Solana mainnet</dd>
+          <dt>SHA-256</dt><dd>e639905e0baeb8e40184a11a48dd311a33aaed39199621ffd05b804c065a970c</dd>
+        </dl>
+      </div>
+      <div class="cta" style="flex-direction:column;align-items:stretch">
+        <a class="btn primary big" href="https://github.com/sabny1/tapdrop/releases/latest/download/tapdrop.apk" download>Download tapdrop.apk</a>
+        <a class="btn" href="https://github.com/sabny1/tapdrop/releases/latest">All releases</a>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-bottom:64px"><strong>This build runs on Solana mainnet and moves real funds.</strong> Start with a few cents. The docs have a one-cent test charge you can pay from a single phone.</div>
+
+    <div class="two paths">
+      <div>
+        <h2>On an Android phone</h2>
+        <ol>
+          <li>Open this page on the phone and download <code>tapdrop.apk</code>.</li>
+          <li>Open the file. If Android asks, allow your browser to install unknown apps, then tap Install.</li>
+          <li>If Google Play Protect warns about an unknown app, tap More details, then Install anyway.</li>
+          <li>Turn NFC on in settings.</li>
+          <li>Open Tapdrop and tap Connect wallet. Pick Phantom or Solflare, or any Mobile Wallet Adapter wallet, and approve.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>On a Seeker</h2>
+        <ol>
+          <li>Download and install <code>tapdrop.apk</code> the same way, and make sure NFC is on in settings.</li>
+          <li>Open Tapdrop and tap Continue with Seeker. Seed Vault Wallet opens directly, with no wallet chooser.</li>
+          <li>Approve the connection in Seed Vault Wallet. Your keys never leave Seed Vault.</li>
+          <li>Pay with SKR, SOL, USDC or another liquid token. SKR is recognized and priced first on the Assets page.</li>
+        </ol>
+        <p class="muted">Prefer another wallet on your Seeker? Tap Use another wallet instead.</p>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top:72px;margin-bottom:120px">
+      <section>
+        <h2>Check the file</h2>
+        <p>Compare the SHA-256 of your download with the value above. In PowerShell:</p>
+        <pre><code>Get-FileHash .\tapdrop.apk -Algorithm SHA256</code></pre>
+        <p>The APK is built from the <a href="https://github.com/sabny1/tapdrop">public repository</a> with EAS Build. It is not on Google Play or the dApp Store yet.</p>
+      </section>
+      <section>
+        <h2>Install from a computer</h2>
+        <p>With USB debugging turned on:</p>
+        <pre><code>adb install tapdrop.apk</code></pre>
+        <p>If a development build of Tapdrop is already on the phone, uninstall it first. It has the same package name but a different signing key, so Android refuses to replace it.</p>
+      </section>
+      <section>
+        <h2>What next</h2>
+        <p>Both phones need the app and a connected wallet to make a tap payment. Follow <a href="../docs/#pay">Pay with two phones</a>, or if the tap doesn't connect, <a href="../docs/#troubleshooting">try these fixes</a>.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="../docs/">Docs</a>
+      <a href="./">Download</a>
+      <a href="https://github.com/sabny1/tapdrop">Source on GitHub</a>
+      <a href="https://x.com/tapdrop_sol" rel="noopener">Tapdrop on X</a>
+      <a href="https://github.com/sabny1/tapdrop/releases">Releases</a>
+      <a href="https://www.coingecko.com/en/api/">Powered by CoinGecko API</a>
+    </nav>
+    <p>Built for the Superteam Earn Seeker mobile apps hackathon. MIT license.</p>
+    <p>Tapdrop can be used anywhere in the world where paying with crypto is allowed. In Indonesia, crypto assets can't be used as a means of payment.</p>
+  </div>
+</footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>

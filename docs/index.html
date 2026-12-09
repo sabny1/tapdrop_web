@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs: Tapdrop</title>
+<meta name="description" content="Install Tapdrop, pay with two phones, and see how payments, fees, CoinGecko and Solana Mobile fit together.">
+<meta name="theme-color" content="#070b14">
+<meta property="og:title" content="Tapdrop docs">
+<meta property="og:image" content="../assets/img/og.png">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Tapdrop home"><img src="../assets/img/mark.png" alt="">Tapdrop</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="../#how">How it works</a>
+      <a href="./" aria-current="page">Docs</a>
+      <a class="hide-sm" href="../download/">Download</a>
+    </nav>
+    <a class="pill-out" href="../download/">Get the APK <svg class="arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>Documentation</h1>
+    <p class="lede">Everything to install Tapdrop, make a payment, and understand what happens between the two phones.</p>
+  </div>
+</div>
+
+<div class="wrap docs">
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#overview">What Tapdrop does</a></li>
+      <li><a href="#install">Install the APK</a></li>
+      <li><a href="#connect">Fund and connect</a></li>
+      <li><a href="#pay">Pay with two phones</a></li>
+      <li><a href="#troubleshooting">If the tap doesn't connect</a></li>
+      <li><a href="#one-phone">One phone or an emulator</a></li>
+      <li><a href="#how-it-works">How a payment works</a></li>
+      <li><a href="#fees">Fees</a></li>
+      <li><a href="#coingecko">How CoinGecko API is used</a></li>
+      <li><a href="#solana-mobile">How Solana Mobile is used</a></li>
+      <li><a href="#networks">Devnet and mainnet</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#limits">Limitations and roadmap</a></li>
+      <li><a href="#source">Run from source</a></li>
+    </ul>
+  </nav>
+
+  <main class="prose" id="main">
+    <section id="overview">
+      <h2>What Tapdrop does</h2>
+      <p>Paying with crypto at a counter is still clumsy. The shop needs a QR stand or a terminal, the buyer has to hold the exact token the shop asks for, and nobody knows what 2.5 USDC is in local money. Tapdrop turns it into a tap between two phones.</p>
+      <ul>
+        <li><strong>The merchant's phone is the terminal.</strong> On Receive, type an amount, add an optional note and tap Charge. The phone now answers NFC like a payment tag. An NFC sticker works too, with a fixed amount or without one.</li>
+        <li><strong>The buyer approves once.</strong> On Pay, tap Tap to pay and hold the phones back to back. Tapdrop shows the price in USDC and in local money, the buyer picks what to pay with and approves one transaction in their wallet.</li>
+        <li><strong>Settled in seconds, in USDC.</strong> The merchant's screen flips to Payment received as soon as the transfer is confirmed on-chain. Both phones get a notification and a receipt in History.</li>
+        <li><strong>Around it:</strong> a History tab with receipts, an Assets page with live CoinGecko prices and charts, and a 1% merchant fee collected inside the same transaction.</li>
+      </ul>
+      <div class="callout"><strong>The release APK runs on Solana mainnet and moves real funds.</strong> Try it with small amounts. There is a one-cent test charge in <a href="#one-phone">One phone or an emulator</a>.</div>
+    </section>
+
+    <section id="install">
+      <h2>Install the APK</h2>
+      <h3>What you need</h3>
+      <ul>
+        <li><strong>An Android phone with Android 7.0 or newer</strong> and a 64-bit ARM chip (<code>arm64-v8a</code>), like Seeker and nearly every phone from recent years. NFC is needed for the tap. Without NFC, or on an emulator, you can still pay a pasted link.</li>
+        <li><strong>A Mobile Wallet Adapter wallet on mainnet.</strong> On a Seeker, that is Seed Vault Wallet. On other phones, Phantom or Solflare.</li>
+        <li><strong>A little real money</strong> in the buyer's wallet: about 0.01 SOL for the network fee and any token-account rent, plus the price in USDC, or in SOL, SKR or another liquid SPL token. The merchant's wallet needs nothing.</li>
+      </ul>
+      <h3>Steps</h3>
+      <ol>
+        <li>On the phone, open the <a href="../download/">download page</a> and download <code>tapdrop.apk</code>.</li>
+        <li>Open the downloaded file. If Android asks, allow your browser or file manager to install unknown apps, then tap Install.</li>
+        <li>If Google Play Protect warns about an unknown app, tap More details, then Install anyway. The APK is built from the public repository with EAS Build and is not on Google Play.</li>
+        <li>Turn NFC on in the phone's settings.</li>
+      </ol>
+      <p>From a computer with USB debugging:</p>
+      <pre><code>adb install tapdrop.apk</code></pre>
+      <p>If a development build of Tapdrop is already installed, uninstall it first. It has the same package name but a different signing key, so Android refuses to replace it.</p>
+    </section>
+
+    <section id="connect">
+      <h2>Fund and connect</h2>
+      <p>This is mainnet, so keep it small. Put about 0.01 SOL in the buyer's wallet for network fees, plus a few cents to a few dollars of USDC, or of SOL, SKR or another liquid token if you want to try a swap. Tapdrop shows the wallet's address on Profile, under Copy address.</p>
+      <p>Open Tapdrop and, after the short intro:</p>
+      <ul>
+        <li>on a <strong>Seeker</strong>, tap Continue with Seeker (Seed Vault Wallet), or Use another wallet;</li>
+        <li>on <strong>other phones</strong>, tap Connect wallet. Android asks which wallet to use if you have more than one.</li>
+      </ul>
+      <p>Approve the connection in your wallet. Tapdrop opens on Pay with MAINNET in the header. Tapdrop never sees your private keys.</p>
+    </section>
+
+    <section id="pay">
+      <h2>Pay with two phones</h2>
+      <p>Both phones need the APK and a connected wallet.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th></th><th>Merchant phone</th><th>Buyer phone</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Receive, type <code>1</code>, optionally Add a note, then Charge 1 USDC. The screen says Ready to tap.</td><td></td></tr>
+          <tr><td>2</td><td></td><td>Pay, then Tap to pay. Hold the backs of the two phones together.</td></tr>
+          <tr><td>3</td><td>Switches to Invoice sent.</td><td>Confirm payment shows the price in USDC and in local money, and the note. Under Pay with, pick USDC, or SOL or SKR to try a swap (the screen then shows Max token spent). Then Pay 1 USDC and approve in the wallet.</td></tr>
+          <tr><td>4</td><td>Payment received: +0.99 USDC, Charged 1 USDC, Tapdrop fee (1%) 0.01 USDC, and a notification.</td><td>Payment successful, and a notification.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Both payments then appear in History. Tap one for its receipt and View on Solana Explorer.</p>
+      <p>The merchant phone needs NFC card emulation (HCE), which most Android phones with NFC have. Without it, Receive offers Write invoice to NFC sticker instead. Use an NTAG215 or NTAG216 sticker, because a Tapdrop link (about 250 to 325 bytes) doesn't fit on an NTAG213 (144 bytes).</p>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>If the tap doesn't connect</h2>
+      <ul>
+        <li>Tap Tap to pay on the buyer's phone <strong>before</strong> the phones touch. Tapdrop only reads while it is scanning.</li>
+        <li>Keep the merchant's charge on screen with Tapdrop open. The phone stops answering when Tapdrop goes to the background.</li>
+        <li>Hold the phones back to back for a second, both unlocked and with NFC on. NFC antennas sit in different places, so slide the phones a little.</li>
+        <li>On Xiaomi, Redmi and POCO phones, set NFC, then Secure element position, to HCE wallet. Tapdrop shows this tip if no phone has read the charge after 12 seconds.</li>
+      </ul>
+    </section>
+
+    <section id="one-phone">
+      <h2>One phone or an emulator</h2>
+      <p>A ready-made test charge of 0.01 USDC (one real cent), payable to Tapdrop's demo wallet:</p>
+      <pre><code>solana:ExDgxvaAMG4rtt86pjRcufiTW31SVpwSyaQ2QGcui83T?amount=0.01&amp;spl-token=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amp;reference=GVMAyLJBYHzEdHPoUvzKDwiNwrepXUYtbTj6DG6bYcjV&amp;label=Tapdrop%20demo&amp;message=README%20test</code></pre>
+      <p>On Pay, open No sticker yet?, paste the link and tap Use this link. Then pick USDC, tap Pay 0.01 USDC and approve in the wallet.</p>
+      <p>To make your own charge on one phone with NFC: a wallet can't pay itself, so on Receive tap Edit next to Funds go to and paste a second address of yours. Start the charge, tap Share / copy link, and paste it on Pay under No sticker yet?.</p>
+      <p>An emulator has no NFC, so it can't create charges. Use the link above. The APK contains only <code>arm64-v8a</code> code, so on an emulator use an arm64 system image, or an x86_64 image with Android 11 or newer, which can run ARM apps through translation.</p>
+    </section>
+
+    <section id="how-it-works">
+      <h2>How a payment works</h2>
+      <ol>
+        <li><strong>Charge.</strong> Receive builds a standard Solana Pay transfer request with the merchant, amount, USDC, a random reference, the fee wallet as a second reference, the store and the note. The random reference identifies the charge. The fee wallet reference marks it as a Tapdrop charge.</li>
+        <li><strong>Tap.</strong> The merchant phone answers NFC as a read-only NFC Forum Type 4 tag, only while the charge is on screen and Tapdrop is in the foreground. The buyer's phone reads it in NFC reader mode, or reads a sticker the same way.</li>
+        <li><strong>Check.</strong> The buyer's Tapdrop accepts only transfer requests for USDC on its own network, with at most 6 decimals and an amount above 0. A charge to the buyer's own wallet opens Confirm payment but can't be paid.</li>
+        <li><strong>Review.</strong> Confirm payment shows the price in USDC and in local money, the store, the note and the buyer's tokens. Paying with USDC needs no swap. Paying with another token on mainnet first passes the CoinGecko liquidity check (listed, at least $100,000 of 24-hour volume), then gets a Jupiter ExactOut quote for exactly the price, with at most 2% price impact and 0.5% slippage. The most it can cost is shown as Max token spent before signing.</li>
+        <li><strong>Sign once.</strong> One versioned transaction: swap if needed, create the merchant's USDC account if missing, 99% to the merchant, create the fee wallet's USDC account if missing, 1% to the fee wallet. The buyer pays the network fee and any account rent. The wallet signs and sends it with <code>signAndSendTransactions</code>, so it is one approval. Both transfers land or neither does.</li>
+        <li><strong>Settle.</strong> The buyer's phone waits for confirmation. The merchant's phone looks up the reference every 1.5 seconds and reads the transaction. It accepts the full price, or 99% when the fee wallet received the 1% in the same transaction. Underpayments are ignored.</li>
+        <li><strong>Remember.</strong> Solana Pay transfers don't carry the store name or the note on-chain, so both phones save them locally for History.</li>
+      </ol>
+      <h3>Architecture</h3>
+      <ul>
+        <li><strong>No backend database and no custom on-chain program.</strong> Payments are standard SPL token transfers, History is read from the chain, and store names and notes stay on the phone.</li>
+        <li><strong>Two small native Android modules:</strong> <code>tap-terminal</code> (card emulation) and <code>wallet-detect</code> (finds installed wallets and verifies wallet links).</li>
+        <li><strong>One proxy</strong> on Cloudflare Workers keeps the CoinGecko and Jupiter API keys off the phone.</li>
+      </ul>
+    </section>
+
+    <section id="fees">
+      <h2>Fees</h2>
+      <p>Tapdrop charges the <strong>merchant 1%</strong> of each payment made between Tapdrop apps, like the fee a shop pays for card payments, but with no terminal to rent. The buyer pays exactly the price.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th></th><th>Buyer</th><th>Merchant</th><th>Tapdrop</th></tr></thead>
+        <tbody>
+          <tr><th>Pays</th><td>The price, the network fee, and the rent for a missing USDC account (about 0.002 SOL each). When paying with another token: the swap's price impact (at most 2%) plus up to 0.5% slippage, never more than the Max token spent shown before signing.</td><td>1% of each Tapdrop payment.</td><td>CoinGecko and Jupiter API plans, the proxy, an RPC.</td></tr>
+          <tr><th>Gets</th><td>Pays with what they hold, sees the price in local money, gets a receipt and a notification.</td><td>USDC within seconds and no hardware. Payments are final, with History and receipts.</td><td>1% of the volume, paid on-chain into its fee wallet.</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>Example:</strong> a 2.50 USDC charge pays the merchant 2.475 USDC and Tapdrop 0.025 USDC. The fee is 1% of the amount in USDC's smallest unit (0.000001), rounded half up, so charges under 0.00005 USDC carry no fee.</li>
+        <li><strong>When it applies:</strong> only when the link carries Tapdrop's fee wallet as a reference, and neither the merchant nor the buyer is the fee wallet itself. Any other Solana Pay link pays the merchant 100%.</li>
+        <li><strong>Open by design:</strong> a Tapdrop charge is still a standard Solana Pay link. Another wallet that supports transfer requests, including <code>reference</code>, can pay it in full with no fee, and the merchant's phone accepts that too. The fee is collected by the buyer's Tapdrop app, not enforced by a program.</li>
+        <li><strong>Verifiable:</strong> the fee wallet is <a href="https://explorer.solana.com/address/ExDgxvaAMG4rtt86pjRcufiTW31SVpwSyaQ2QGcui83T"><code>ExDgxvaAMG4rtt86pjRcufiTW31SVpwSyaQ2QGcui83T</code></a>. Each Tapdrop payment shows both transfers on Solana Explorer.</li>
+      </ul>
+    </section>
+
+    <section id="coingecko">
+      <h2>How CoinGecko API is used</h2>
+      <p>CoinGecko turns crypto amounts into prices people understand, and on mainnet builds checks that a token is listed and liquid enough to accept.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>What</th><th>Endpoint</th><th>Where you see it</th></tr></thead>
+        <tbody>
+          <tr><td>Local value of USDC amounts, such as ≈ 6.05 SGD</td><td><code>/simple/price</code></td><td>Pay, Receive while typing, Confirm payment, Payment successful, History, Profile</td></tr>
+          <tr><td>Liquidity gate before a swap: listed and at least $100k of 24h volume</td><td><code>/simple/token_price/solana</code></td><td>Confirm payment, after picking a token other than USDC</td></tr>
+          <tr><td>Token names, logos and top pools</td><td><code>/onchain/networks/solana/tokens/multi</code></td><td>Profile, then All assets</td></tr>
+          <tr><td>Market price, 24h change, market cap, volume</td><td><code>/simple/price</code> with market data</td><td>All assets and each coin's page</td></tr>
+          <tr><td>DEX price and liquidity of long-tail tokens</td><td><code>/onchain/simple/networks/solana/token_price</code></td><td>All assets, Other tokens, with a Low liquidity label under $10k</td></tr>
+          <tr><td>Price charts (24H, 7D, 30D)</td><td><code>/coins/{id}/market_chart</code> or the pool's <code>ohlcv</code></td><td>All assets, then tap a coin</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>Attribution:</strong> every screen that shows CoinGecko data has Powered by CoinGecko API next to it, linking to <a href="https://www.coingecko.com/en/api/">coingecko.com/en/api</a>. Numbers Tapdrop computes itself (totals, the 24h change of your holdings, chart Change, High and Low, ≈ values) are labelled as Tapdrop's.</li>
+        <li><strong>No key in the app:</strong> the app calls the Tapdrop proxy, which adds the key from a Cloudflare secret and accepts only these endpoints with checked parameters.</li>
+        <li><strong>Caching:</strong> the local rate is cached for 60 seconds and shared by every screen. Charts stay fresh for 60 seconds (24H), 5 minutes (7D) and 30 minutes (30D). Tokens priced only from a DEX pool are shown but left out of the total, because a pool price is easy to fake.</li>
+      </ul>
+    </section>
+
+    <section id="solana-mobile">
+      <h2>How Solana Mobile is used</h2>
+      <ul>
+        <li><strong>Official Solana Mobile template.</strong> The wallet layer comes from the <code>expo-web3js-wallet</code> template: <code>MobileWalletProvider</code> and <code>useMobileWallet</code>, React Query and the EAS build profiles.</li>
+        <li><strong>Mobile Wallet Adapter, connect.</strong> Login is an MWA <code>authorize</code> on <code>solana:mainnet</code>. The session is cached encrypted with <code>expo-secure-store</code>, so you stay signed in. Log out clears it.</li>
+        <li><strong>Mobile Wallet Adapter, sign.</strong> Each payment reopens the wallet with the saved auth token, then calls <code>signAndSendTransactions</code> once. The wallet signs and broadcasts. Tapdrop never holds a private key.</li>
+        <li><strong>Account guard.</strong> If the wallet answers with a different account than the one signed in to Tapdrop, nothing is sent and Tapdrop asks you to switch accounts.</li>
+        <li><strong>Seeker Connect.</strong> On a Seeker, Continue with Seeker opens Seed Vault Wallet directly through the Solana Mobile App Link, with no wallet chooser. Tapdrop first checks that Android resolves the link to an installed wallet, so it never opens a browser.</li>
+        <li><strong>Seed Vault.</strong> On a Seeker, keys stay in Seed Vault and every payment is approved in Seed Vault Wallet.</li>
+        <li><strong>NFC both ways.</strong> The merchant phone becomes a payment tag with Android Host Card Emulation. The buyer's phone reads it in NFC reader mode, which also reads and writes stickers.</li>
+        <li><strong>SKR.</strong> Seeker's SKR token is recognized and priced first on the Assets page. It is a standard SPL token, so on a mainnet build a Seeker owner can pay a USDC charge with SKR, subject to the same liquidity checks as any other token.</li>
+      </ul>
+    </section>
+
+    <section id="networks">
+      <h2>Devnet and mainnet</h2>
+      <p>Each build runs on one network. The merchant's and the buyer's phones must be on the same one: a charge for the other network's USDC is refused with a clear message.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th></th><th>Devnet</th><th>Mainnet (the release APK)</th></tr></thead>
+        <tbody>
+          <tr><th>Money</th><td>Free test tokens</td><td>Real funds</td></tr>
+          <tr><th>Pay with</th><td>USDC</td><td>USDC, SOL, or any SPL token that passes the checks (SKR, JUP, BONK, …)</td></tr>
+          <tr><th>Liquidity gate and Jupiter swap</th><td>Off</td><td>On</td></tr>
+          <tr><th>USDC mint</th><td><code>4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU</code></td><td><code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code></td></tr>
+          <tr><th>Wallet chain</th><td><code>solana:devnet</code></td><td><code>solana:mainnet</code></td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>On mainnet, real money moves:</strong> 1% of each Tapdrop charge goes to the fee wallet, taken out of the merchant's share. The buyer pays the network fee and about 0.002 SOL of rent for each missing USDC account. A token swap can spend at most the Max token spent shown before signing. A payment that fails on-chain costs only the network fee, and a payment that is never confirmed expires safely and can be paid again.</p>
+    </section>
+
+    <section id="security">
+      <h2>Security</h2>
+      <ul>
+        <li><strong>No private keys in the app.</strong> All signing happens in the wallet through Mobile Wallet Adapter. The only key Tapdrop generates is the random public reference of a charge.</li>
+        <li><strong>No API keys in the APK.</strong> The CoinGecko and Jupiter keys are Cloudflare secrets in the proxy. The build refuses to bundle key-like values. The proxy accepts only the endpoints the app uses and rebuilds each upstream request from checked values, so it can't be used as a general relay for the key.</li>
+        <li><strong>Encrypted session.</strong> The wallet authorization is stored with <code>expo-secure-store</code> (Android Keystore), not plain storage.</li>
+        <li><strong>The buyer is protected.</strong> The account guard runs before every payment. Only USDC transfer requests on the app's own network are accepted. Swaps are gated by liquidity, price impact and slippage, with the maximum cost shown before signing. Once the wallet is open, the payment can only be approved or rejected in the wallet.</li>
+        <li><strong>The merchant is protected.</strong> Payment received appears only after the merchant's phone has found the charge's reference on-chain and checked the USDC that actually arrived: mint, amount, and the fee wallet's share.</li>
+      </ul>
+    </section>
+
+    <section id="limits">
+      <h2>Limitations and roadmap</h2>
+      <h3>Known limitations</h3>
+      <ul>
+        <li>Payments are only noticed while Tapdrop is open. There is no background task or push server.</li>
+        <li>Static stickers, which have no amount, aren't watched. Those payments only appear in History.</li>
+        <li>Once the wallet is open, the payment can't be cancelled from Tapdrop. Reject it in the wallet.</li>
+        <li>Tapdrop pays Solana Pay transfer requests in USDC only. The <code>memo</code> parameter of other apps' links is ignored.</li>
+        <li>There is no QR code yet, and the merchant's phone needs NFC turned on to start a charge. A buyer without NFC can pay the link the merchant sends with Share / copy link.</li>
+        <li>Token-2022 tokens can't be used to pay, although the Assets page shows them.</li>
+        <li>The local currency is fixed per build (SGD in the APK).</li>
+        <li>On mainnet, a very long Jupiter route can exceed Solana's transaction size limit. Tapdrop doesn't cap the route size yet.</li>
+      </ul>
+      <h3>Next</h3>
+      <ul>
+        <li>A dApp Store release, with its own package name and signing key.</li>
+        <li>A QR fallback.</li>
+        <li>Watching payments in the background.</li>
+        <li>Seeker Genesis Token perks.</li>
+      </ul>
+      <p class="muted">Tapdrop can be used anywhere in the world where paying with crypto is allowed. In Indonesia, crypto assets can't be used as a means of payment.</p>
+    </section>
+
+    <section id="source">
+      <h2>Run from source</h2>
+      <p>You need Node.js 22 (22.13+), 24 (24.3+) or 26+, JDK 17 or newer, the Android SDK (<code>ANDROID_HOME</code>), and an Android phone with USB debugging (and NFC for the tap). Tapdrop is Android-only, and Expo Go can't run it, because NFC, card emulation and the wallet adapter need native code.</p>
+      <pre><code>git clone https://github.com/sabny1/tapdrop.git
+cd tapdrop
+npm install
+cp .env.example .env        # Windows: copy .env.example .env
+npx expo run:android</code></pre>
+      <p>To build the installable APK with EAS:</p>
+      <pre><code>npx eas-cli@latest build -p android --profile preview</code></pre>
+      <p>The full configuration reference, proxy deployment steps and project structure are in the <a href="https://github.com/sabny1/tapdrop#readme">README on GitHub</a>.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="./">Docs</a>
+      <a href="../download/">Download</a>
+      <a href="https://github.com/sabny1/tapdrop">Source on GitHub</a>
+      <a href="https://x.com/tapdrop_sol" rel="noopener">Tapdrop on X</a>
+      <a href="https://github.com/sabny1/tapdrop/releases">Releases</a>
+      <a href="https://www.coingecko.com/en/api/">Powered by CoinGecko API</a>
+    </nav>
+    <p>Built for the Superteam Earn Seeker mobile apps hackathon. MIT license.</p>
+  </div>
+</footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>
