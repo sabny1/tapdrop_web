@@ -58,12 +58,13 @@
   <main class="prose" id="main">
     <section id="overview">
       <h2>What Tapdrop does</h2>
-      <p>Paying with crypto at a counter is still clumsy. The shop needs a QR stand or a terminal, the buyer has to hold the exact token the shop asks for, and nobody knows what 2.5 USDC is in local money. Tapdrop turns it into a tap between two phones.</p>
+      <p>Paying with crypto at a counter is still clumsy. The shop needs a printed QR stand or a terminal, the buyer has to hold the exact token the shop asks for, and nobody knows what 2.5 USDC is in local money. Tapdrop turns it into a tap, or a scan, between two phones.</p>
       <ul>
-        <li><strong>The merchant's phone is the terminal.</strong> On Receive, type an amount, add an optional note and tap Charge. The phone now answers NFC like a payment tag. An NFC sticker works too, with a fixed amount or without one.</li>
-        <li><strong>The buyer approves once.</strong> On Pay, tap Tap to pay and hold the phones back to back. Tapdrop shows the price in USDC and in local money, the buyer picks what to pay with and approves one transaction in their wallet.</li>
+        <li><strong>The merchant's phone is the terminal.</strong> On Receive, type a price in USDC or in your local currency (tap the unit to switch), add an optional note and tap Charge. The phone now answers NFC like a payment tag and shows the same charge as a QR code. An NFC sticker works too, with a fixed amount or without one.</li>
+        <li><strong>The buyer approves once.</strong> On Pay, tap Tap to pay and hold the phones back to back, or tap Scan QR. Tapdrop shows the price in USDC and in local money, the buyer picks what to pay with and approves one transaction in their wallet.</li>
         <li><strong>Settled in seconds, in USDC.</strong> The merchant's screen flips to Payment received as soon as the transfer is confirmed on-chain. Both phones get a notification and a receipt in History.</li>
-        <li><strong>Around it:</strong> a History tab with receipts, an Assets page with live CoinGecko prices and charts, and a 1% merchant fee collected inside the same transaction.</li>
+        <li><strong>Set up in seconds:</strong> a name or store name and a local currency on first launch, both editable later in Profile.</li>
+        <li><strong>Around it:</strong> a History tab with receipts, an Assets page with live CoinGecko prices and charts, the 24h change in your currency and a Hide button, and a 1% merchant fee collected inside the same transaction.</li>
       </ul>
       <div class="callout"><strong>The release APK runs on Solana mainnet and moves real funds.</strong> Try it with small amounts. There is a one-cent test charge in <a href="#one-phone">One phone or an emulator</a>.</div>
     </section>
@@ -72,7 +73,7 @@
       <h2>Install the APK</h2>
       <h3>What you need</h3>
       <ul>
-        <li><strong>An Android phone with Android 7.0 or newer</strong> and a 64-bit ARM chip (<code>arm64-v8a</code>), like Seeker and nearly every phone from recent years. NFC is needed for the tap. Without NFC, or on an emulator, you can still pay a pasted link.</li>
+        <li><strong>An Android phone with Android 7.0 or newer</strong> and a 64-bit ARM chip (<code>arm64-v8a</code>), like Seeker and nearly every phone from recent years. NFC is needed for the tap. Without NFC you can still Scan QR; on an emulator, pay a pasted link.</li>
         <li><strong>A Mobile Wallet Adapter wallet on mainnet.</strong> On a Seeker, that is Seed Vault Wallet. On other phones, Phantom or Solflare.</li>
         <li><strong>A little real money</strong> in the buyer's wallet: about 0.01 SOL for the network fee and any token-account rent, plus the price in USDC, or in SOL, SKR or another liquid SPL token. The merchant's wallet needs nothing.</li>
       </ul>
@@ -91,12 +92,12 @@
     <section id="connect">
       <h2>Fund and connect</h2>
       <p>This is mainnet, so keep it small. Put about 0.01 SOL in the buyer's wallet for network fees, plus a few cents to a few dollars of USDC, or of SOL, SKR or another liquid token if you want to try a swap. Tapdrop shows the wallet's address on Profile, under Copy address.</p>
-      <p>Open Tapdrop and, after the short intro:</p>
+      <p>Open Tapdrop. After the short intro:</p>
       <ul>
         <li>on a <strong>Seeker</strong>, tap Continue with Seeker (Seed Vault Wallet), or Use another wallet;</li>
         <li>on <strong>other phones</strong>, tap Connect wallet. Android asks which wallet to use if you have more than one.</li>
       </ul>
-      <p>Approve the connection in your wallet. Tapdrop opens on Pay with MAINNET in the header. Tapdrop never sees your private keys.</p>
+      <p>Approve the connection in your wallet. On first launch, swipe through the three slides, enter your name or store name and pick your local currency, then allow the camera (for Scan QR) and notifications (for payment alerts). Both permissions are optional. Tapdrop opens on Pay with MAINNET in the header, and never sees your private keys.</p>
     </section>
 
     <section id="pay">
@@ -105,19 +106,20 @@
       <div class="table-wrap"><table>
         <thead><tr><th></th><th>Merchant phone</th><th>Buyer phone</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Receive, type <code>1</code>, optionally Add a note, then Charge 1 USDC. The screen says Ready to tap.</td><td></td></tr>
-          <tr><td>2</td><td></td><td>Pay, then Tap to pay. Hold the backs of the two phones together.</td></tr>
-          <tr><td>3</td><td>Switches to Invoice sent.</td><td>Confirm payment shows the price in USDC and in local money, and the note. Under Pay with, pick USDC, or SOL or SKR to try a swap (the screen then shows Max token spent). Then Pay 1 USDC and approve in the wallet.</td></tr>
+          <tr><td>1</td><td>Receive, type <code>1</code> (tap the unit to type in local currency instead), optionally Add a note, then Charge. The screen says Ready to tap and shows a QR code.</td><td></td></tr>
+          <tr><td>2</td><td></td><td>Pay, then Tap to pay, and hold the backs of the two phones together. Or tap Scan QR and point the camera at the merchant's screen.</td></tr>
+          <tr><td>3</td><td>After a tap, switches to Invoice sent.</td><td>Confirm payment shows the price in USDC and in local money, and the note. Under Pay with, pick USDC, or SOL or SKR to try a swap (the screen then shows Max token spent). Then Pay 1 USDC and approve in the wallet.</td></tr>
           <tr><td>4</td><td>Payment received: +0.99 USDC, Charged 1 USDC, Tapdrop fee (1%) 0.01 USDC, and a notification.</td><td>Payment successful, and a notification.</td></tr>
         </tbody>
       </table></div>
       <p>Both payments then appear in History. Tap one for its receipt and View on Solana Explorer.</p>
-      <p>The merchant phone needs NFC card emulation (HCE), which most Android phones with NFC have. Without it, Receive offers Write invoice to NFC sticker instead. Use an NTAG215 or NTAG216 sticker, because a Tapdrop link (about 250 to 325 bytes) doesn't fit on an NTAG213 (144 bytes).</p>
+      <p>The merchant phone needs NFC card emulation (HCE), which most Android phones with NFC have. Without it, Charge shows the QR code only, and Write to sticker still works. Use an NTAG215 or NTAG216 sticker, because a Tapdrop link (about 250 to 325 bytes) doesn't fit on an NTAG213 (144 bytes).</p>
     </section>
 
     <section id="troubleshooting">
       <h2>If the tap doesn't connect</h2>
       <ul>
+        <li>Skip the tap: Scan QR on Pay reads the code on the merchant's screen.</li>
         <li>Tap Tap to pay on the buyer's phone <strong>before</strong> the phones touch. Tapdrop only reads while it is scanning.</li>
         <li>Keep the merchant's charge on screen with Tapdrop open. The phone stops answering when Tapdrop goes to the background.</li>
         <li>Hold the phones back to back for a second, both unlocked and with NFC on. NFC antennas sit in different places, so slide the phones a little.</li>
@@ -138,7 +140,7 @@
       <h2>How a payment works</h2>
       <ol>
         <li><strong>Charge.</strong> Receive builds a standard Solana Pay transfer request with the merchant, amount, USDC, a random reference, the fee wallet as a second reference, the store and the note. The random reference identifies the charge. The fee wallet reference marks it as a Tapdrop charge.</li>
-        <li><strong>Tap.</strong> The merchant phone answers NFC as a read-only NFC Forum Type 4 tag, only while the charge is on screen and Tapdrop is in the foreground. The buyer's phone reads it in NFC reader mode, or reads a sticker the same way.</li>
+        <li><strong>Tap.</strong> The merchant phone answers NFC as a read-only NFC Forum Type 4 tag, only while the charge is on screen and Tapdrop is in the foreground. The buyer's phone reads it in NFC reader mode, or reads a sticker the same way. The same link is on the merchant's screen as a QR code.</li>
         <li><strong>Check.</strong> The buyer's Tapdrop accepts only transfer requests for USDC on its own network, with at most 6 decimals and an amount above 0. A charge to the buyer's own wallet opens Confirm payment but can't be paid.</li>
         <li><strong>Review.</strong> Confirm payment shows the price in USDC and in local money, the store, the note and the buyer's tokens. Paying with USDC needs no swap. Paying with another token on mainnet first passes the CoinGecko liquidity check (listed, at least $100,000 of 24-hour volume), then gets a Jupiter ExactOut quote for exactly the price, with at most 2% price impact and 0.5% slippage. The most it can cost is shown as Max token spent before signing.</li>
         <li><strong>Sign once.</strong> One versioned transaction: swap if needed, create the merchant's USDC account if missing, 99% to the merchant, create the fee wallet's USDC account if missing, 1% to the fee wallet. The buyer pays the network fee and any account rent. The wallet signs and sends it with <code>signAndSendTransactions</code>, so it is one approval. Both transfers land or neither does.</li>
@@ -241,15 +243,14 @@
         <li>Static stickers, which have no amount, aren't watched. Those payments only appear in History.</li>
         <li>Once the wallet is open, the payment can't be cancelled from Tapdrop. Reject it in the wallet.</li>
         <li>Tapdrop pays Solana Pay transfer requests in USDC only. The <code>memo</code> parameter of other apps' links is ignored.</li>
-        <li>There is no QR code yet, and the merchant's phone needs NFC turned on to start a charge. A buyer without NFC can pay the link the merchant sends with Share / copy link.</li>
+        <li>Scan QR needs the camera permission. Tapping needs no camera.</li>
         <li>Token-2022 tokens can't be used to pay, although the Assets page shows them.</li>
-        <li>The local currency is fixed per build (SGD in the APK).</li>
+        <li>A price typed in local currency is converted once, when the charge is made. The buyer is charged that USDC amount even if the rate moves afterwards.</li>
         <li>On mainnet, a very long Jupiter route can exceed Solana's transaction size limit. Tapdrop doesn't cap the route size yet.</li>
       </ul>
       <h3>Next</h3>
       <ul>
         <li>A dApp Store release, with its own package name and signing key.</li>
-        <li>A QR fallback.</li>
         <li>Watching payments in the background.</li>
         <li>Seeker Genesis Token perks.</li>
       </ul>
